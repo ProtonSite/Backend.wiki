@@ -2,64 +2,76 @@ This feature could very well be the most important feature of the entire applica
 
 ## Load the Route class
 Inside your public index.php file, anywhere after the autoloader, define a use statement.
-> use ProtonSite\Route
+```php
+use ProtonSite\Route
+```
 
 ## Register a Route
 The register method requires 3 parameters to function. String $method, String $uri, and callable $action.
-> // Example of a GET Route.
-> Route::register('GET', 'example', function() {
->     // Put any PHP code here.
-> });
-> 
-> // Example of a POST route.
-> Route::register('POST', 'example', function() {
->     // Put any PHP code here.
-> });
+```php
+// Example of a GET Route.
+Route::register('GET', 'example', function() {
+    // Put any PHP code here.
+});
+ 
+// Example of a POST route.
+Route::register('POST', 'example', function() {
+    // Put any PHP code here.
+});
+```
 
 ## GET and POST Routes
 There are aliases of the above register() method called get() and post(). These accept the same parameters, but without the method parameter, and do the exact same as register(). It's personal preference which API you prefer.
 
-> // Example of a GET Route.
-> Route::get('example', function() {
->     // Put any PHP code here.
-> });
-> 
-> // Example of a POST Route.
-> Route::post('example', function() {
->     // Put any PHP code here.
-> });
+```php
+// Example of a GET Route.
+Route::get('example', function() {
+    // Put any PHP code here.
+});
+
+// Example of a POST Route.
+Route::post('example', function() {
+    // Put any PHP code here.
+});
+```
 
 ## Fetching Routes
 Search for the routes you need. The more information you provide, the narrower the results will become. A bit like searching the internet.
 
 It takes only one parameter. A Key => Value array of options related to the routes you wish to find, and it will return an array containing all the routes it finds.
 
-> // Fetch all the routes that have their method set to GET.
-> Route::fetch([
->     'method' => 'GET'
-> ]);
+```php
+// Fetch all the routes that have their method set to GET.
+Route::fetch([
+    'method' => 'GET'
+]);
+```
 
 ## Routing the Request
 When a user accesses your web app, they will request a specific part of that app, e.g. `/example`. This is the URI you defined earlier when you registered your route. It is passed to the app via Apache's MOD_REWRITE in your .htaccess file.
 
-> // Find the route that matches the method and the URI.
-> $route = Route::fetch([
->     'method' => $_SERVER['REQUEST_METHOD'],
->     'uri' => isset( $_GET['uri'] ) ? $_GET['uri'] : ''
-> ]);
+```php
+// Find the route that matches the method and the URI.
+$route = Route::fetch([
+    'method' => $_SERVER['REQUEST_METHOD'],
+    'uri' => isset( $_GET['uri'] ) ? $_GET['uri'] : ''
+]);
+```
 
 If that code next to the URI part looks new to you, it's a shorthand IF statement to check if the GET variable URI exists and uses it, otherwise it will set an empty string.
 
 Now to call/execute the route's action.
 
-> // Call/Execute the Route's Action
-> if( is_callable( $route['action'] ) {
->     call_user_func( $route['action'] );
-> } else {
->     // Route does not exist. Set 404 status code and display a message.
->     header("HTTP/1.0 404 Not Found");
->     echo "404 Not Found";
-> }
+```php
+// Call/Execute the Route's Action
+if( is_callable( $route['action'] ) {
+    call_user_func( $route['action'] );
+} else {
+    // Route does not exist. Set 404 status code and display a message.
+    header("HTTP/1.0 404 Not Found");
+    echo "404 Not Found";
+}
+```
 
 ## Routing Complete
 You have now successfully set up routing. Give it a test to see if it works by visiting one of your routes in your browser after uploading to your server. Happy routing!
