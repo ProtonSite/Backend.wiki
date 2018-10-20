@@ -11,9 +11,24 @@ Outside the private folder, but on the same level, create what will essentially 
 
 Inside your public folder, create an `index.php` file. Within that file, put the opening PHP tag, and require the autoload file.
 
-> &lt;?php
-> 
-> require_once "../private/autoload.php";
+```php
+<?php
+
+require_once "../private/autoload.php";
+```
+
+Create another file called `.htaccess` inside your public folder, and put the following Apache MOD_REWRITE code in there and save it. You shouldn't need to touch that file again.
+
+```apache
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+    
+    RewriteCond %{REQUEST_FILENAME} !-l
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ index.php?uri=$1 [L,QSA]
+</IfModule>
+```
 
 ## Congratulations!
 You have just installed ProtonSite! Thank you for giving it a try. Next, you should check out the other wiki pages to find out how to use the different features.
