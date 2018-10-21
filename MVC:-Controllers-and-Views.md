@@ -26,11 +26,11 @@ public function hello() {
 
 A view is what gets displayed to the user. It would be mostly frontend code like HTML, CSS, JavaScript that goes into a view, but some minimal PHP can also be put there for things like accessing information passed from the controller.
 
-Create a folder inside your private folder called views, then create a file for one of your views with the `.php` extension. As views are all stored in a separate folder, there are no naming rules, just as long as you remember what you called the file, or your view won't load.
+Create a folder inside your `private` folder called `views`, then create a file for one of your views with the `.php` extension. As views are all stored in a separate folder, there are no naming rules, just as long as you remember what you called the file, or your view won't load.
 
 Put any code you want to display in that file and save it.
 
-Back in your controller, in the function you created for this view, execute the `view()` method that belongs to the superclass ProtonController. It takes 2 parameters, the path to the view file relative to the views folder without the `.php` extension, and an optional array of information you wish to pass to the view. Echo the result.
+Back in your controller, in the function you created for this view, execute the `view()` method that belongs to the superclass `ProtonController`. It takes 2 parameters, the path to the view file relative to the `views` folder without the `.php` extension, and an optional array of information you wish to pass to the view. Echo the result.
 
 ```php
 // views/hello.php
