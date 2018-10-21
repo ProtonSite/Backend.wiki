@@ -23,6 +23,6 @@ if( count( $results ) >= 1 ) {
     // Loop through all the records.
     foreach( $records as $record ) {
         // Display the values of the collumns/fields returned in the record.
-        echo "Found user " . $record['first_name'] . " " . $record['last_name'];
+        echo $record['first_name'] . " " . $record['last_name'];
     }
 }
