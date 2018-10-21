@@ -7,7 +7,7 @@ use ProtonSite\Route;
 ```
 
 ## Register a Route
-The register method requires 3 parameters to function, a String for the method, a String for the URI, and a callable action. The URI should be without any leading slash.
+The register method takes 4 parameters, a String for the method, a String for the URI, a callable action, and an optional Key => Value array of additional options. The URI should be without any leading slash.
 ```php
 // Example of a GET Route for the root/home of the app.
 Route::register('GET', '', function() {
@@ -40,6 +40,16 @@ Route::post('example', function() {
 });
 ```
 
+## Registering Additional Options
+
+The `register()`, `get()`, and `post()` methods accept an optional parameter at the end, a Key => Value array of additional options. This can be used to set any information you wish for processing later. Let's set a `host` option so we can set the hostname/domain for the route, as a further limitation. This will allow us to use the same URIs if we want to.
+
+```php
+Route::register('GET', '', function() {
+    // Put any PHP code here.
+}, ['host' => 'www.protonsite.com']);
+```
+
 ## Fetching Routes
 Search for the routes you need. The more information you provide, the narrower the results will become. A bit like searching the internet.
 
@@ -64,6 +74,17 @@ $route = Route::fetch([
 ```
 
 If that code next to the URI part looks new to you, it's a shorthand IF statement to check if the GET variable URI exists and uses it, otherwise it will set an empty string.
+
+Let's fetch a route with the additional option we set earlier.
+
+```php
+// Find the route that matches the method, host, and the URI.
+$route = Route::fetch([
+    'method' => $_SERVER['REQUEST_METHOD'],
+    'host' => $_SERVER['HTTP_HOST'],
+    'uri' => isset( $_GET['uri'] ) ? $_GET['uri'] : ''
+]);
+```
 
 Now to call/execute the route's action.
 
