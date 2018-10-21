@@ -42,7 +42,9 @@ Route::post('example', function() {
 
 ## Registering Additional Options
 
-The `register()`, `get()`, and `post()` methods accept an optional parameter at the end, a Key => Value array of additional options. This can be used to set any information you wish for processing later. Let's set a `host` option so we can set the hostname/domain for the route, as a further limitation. This will allow us to use the same URIs if we want to.
+The `register()`, `get()`, and `post()` methods accept an optional parameter at the end, a Key => Value array of additional options. This can be used to set any information you wish for processing later.
+
+Let's set a `host` option so we can set the hostname/domain for the route, as a further limitation. This will allow us to use the same URIs if we want to.
 
 ```php
 Route::register('GET', '', function() {
