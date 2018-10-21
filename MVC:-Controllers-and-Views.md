@@ -80,7 +80,7 @@ Inside your public `index.php` file, create an instance of the controller.
 $mainController = new MainController;
 ```
 
-Register the route, but instead of putting in a closure function as shown on the Routing documentation, use an array. The first element of the array is the instance of the Controller, and the second element is the function/method you wish to call.
+Register the route, but instead of putting in a closure function as shown in the [Routing](./Routing) documentation, use an array. The first element of the array is the instance of the Controller, and the second element is the function/method you wish to call.
 
 ```php
 Route::register('GET', 'hello', [$mainController, 'hello']);
