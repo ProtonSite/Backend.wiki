@@ -3,7 +3,7 @@ This feature could very well be the most important feature of the entire applica
 ## Load the Route class
 Inside your public index.php file, anywhere after the autoloader, define a use statement.
 ```php
-use ProtonSite\Route
+use ProtonSite\Route;
 ```
 
 ## Register a Route
