@@ -5,10 +5,16 @@ Please read the [Setup](./ProtonDB:-Setup) page before continuing or the code de
 The `update()` method takes 3 parameters, a String for the table name, a Key => Value array of fields/columns to update with their updated values, and an optional Key => Value array of fields/columns and their values to limit what rows get updated, similar to the MYSQL WHERE clause.
 
 ```php
-$update = $db->update('users', [
-    'fullname' => $fullname
+// Example
+$update = $db->update('table', [
+    'column_field' => 'new_value'
+]);
+
+// Example with Limitation
+$update = $db->update('table', [
+    'column_field' => 'new_value'
 ], [
-    'id' => $id
+    'limit_field' => 'limit_value'
 ]);
 ```
 
