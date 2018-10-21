@@ -4,10 +4,9 @@ Please read the [Setup](./ProtonDB:-Setup) page before continuing or the code de
 The `insert()` method takes 2 parameters, a String for the table name, and an array of Key => Value pairs for the columns/fields you wish to insert.
 
 ```php
-$insert = $db->insert('users', [
-    'username' => $username,
-    'password' => $password,
-    'fullname' => $fullname
+$insert = $db->insert('table', [
+    'column_field' => 'value',
+    'this' => 'that'
 ]);
 ```
 
