@@ -1,3 +1,5 @@
+Please read the [Setup](./ProtonDB:-Setup) page before continuing or the code described on this page will not work.
+
 ## Select
 Perform a select operation with the database by calling select(). It takes 2 mandatory parameters and one optional parameter, array of fields/columns to select (just put a * for all), table name as a string, and optionally a Key => Value array containing fields and their values for a WHERE clause to narrow down results.
 
