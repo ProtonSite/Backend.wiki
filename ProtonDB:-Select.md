@@ -3,16 +3,12 @@ Please read the [Setup](./ProtonDB:-Setup) page before continuing or the code de
 ## Select
 Perform a select operation with the database by calling select(). It takes 2 mandatory parameters and one optional parameter, array of fields/columns to select (just put a * for all), table name as a string, and optionally a Key => Value array containing fields and their values for a WHERE clause to narrow down results.
 
-Select all fields and records from table protonsite...
-
 ```php
-$results = $db->select(['*'], 'protonsite');
-```
+// Select All Fields from Table
+$results = $db->select(['*'], 'table');
 
-Select from table proton_users, only the first_name and last_name fields, and only the records that have a first_name => John...
-
-```php
-$results = $db->select(['first_name', 'last_name'], 'proton_users', ['first_name' => 'John']);
+// Select only Some Fields and Limit to only Matching Results
+$results = $db->select(['select_this', 'select_that'], 'table', ['match_this' => 'match_that']);
 ```
 
 The select() method will return a Key => Value array of results. Use PHP's count() method to find out how many have returned.
