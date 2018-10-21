@@ -42,7 +42,7 @@ It takes only one parameter. A Key => Value array of options related to the rout
 
 ```php
 // Fetch all the routes that have their method set to GET.
-Route::fetch([
+$route = Route::fetch([
     'method' => 'GET'
 ]);
 ```
