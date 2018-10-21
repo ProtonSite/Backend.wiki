@@ -8,7 +8,7 @@ Perform a select operation with the database by calling select(). It takes 2 man
 $results = $db->select(['*'], 'table');
 
 // Select only Some Fields and Limit to only Matching Results
-$results = $db->select(['select_this', 'select_that'], 'table', ['match_this' => 'match_that']);
+$results = $db->select(['field_column', 'column_field'], 'table', ['field_column' => 'specifically_this']);
 ```
 
 The select() method will return a Key => Value array of results. Use PHP's count() method to find out how many have returned.
@@ -19,6 +19,6 @@ if( count( $results ) >= 1 ) {
     // Loop through all the records.
     foreach( $records as $record ) {
         // Display the values of the collumns/fields returned in the record.
-        echo $record['first_name'] . " " . $record['last_name'];
+        echo $record['field_column'] . " " . $record['column_field'];
     }
 }
