@@ -69,7 +69,7 @@ Now to call/execute the route's action.
 
 ```php
 // Call/Execute the Route's Action
-if( is_callable( $route['action'] ) {
+if( is_callable( $route['action'] ) ) {
     call_user_func( $route['action'] );
 } else {
     // Route does not exist. Set 404 status code and display a message.
