@@ -7,14 +7,19 @@ use ProtonSite\Route;
 ```
 
 ## Register a Route
-The register method requires 3 parameters to function. String $method, String $uri, and callable $action.
+The register method requires 3 parameters to function, a String for the method, a String for the URI, and a callable action. The URI should be without any leading slash.
 ```php
-// Example of a GET Route.
+// Example of a GET Route for the root/home of the app.
+Route::register('GET', '', function() {
+    // Put any PHP code here.
+});
+
+// Example of a GET Route for /example.
 Route::register('GET', 'example', function() {
     // Put any PHP code here.
 });
  
-// Example of a POST route.
+// Example of a POST route for /example.
 Route::register('POST', 'example', function() {
     // Put any PHP code here.
 });
