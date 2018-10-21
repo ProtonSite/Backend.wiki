@@ -11,7 +11,9 @@ $results = $db->select(['*'], 'table');
 $results = $db->select([
     'field_column',
     'column_field'
-], 'table', [
+],
+'table',
+[
     'field_column' => 'specifically_this'
 ]);
 ```
