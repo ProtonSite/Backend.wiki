@@ -88,6 +88,8 @@ $route = Route::fetch([
 ]);
 ```
 
+WARNING: The `host` option in this case will have to be set for all routes if you use it as part of the main routing operation, otherwise you will get errors.
+
 Now to call/execute the route's action.
 
 ```php
