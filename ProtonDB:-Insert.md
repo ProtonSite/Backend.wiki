@@ -11,7 +11,7 @@ $insert = $db->insert('users', [
 ]);
 ```
 
-A boolean will be returned indicating whether the record was inserted or not.
+A boolean will be returned indicating the success or failure of the record being inserted.
 
 ```php
 // Check if record was inserted.
