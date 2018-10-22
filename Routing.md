@@ -64,6 +64,19 @@ $route = Route::fetch([
 ]);
 ```
 
+## Generating Full URLs for Linking to Routes
+
+If you use a single ProtonSite installation for multiple websites with different hostnames/domains, you will want to make sure your links work correctly when navigating between them.
+
+The `url()` method takes 2 parameters, a Key => Value array of options to use when finding the route (similar to the above `fetch()` method), and an optional HTTPS parameter. Set it to `on` to force the returned URL to use HTTPS, set to `auto` to use the same as the current URL, or anything else to force HTTP only. Default is `auto`.
+
+A simple example is as follows...
+
+```php
+// URL to Information Page
+echo Route::url(['name' => 'info']);
+```
+
 ## Routing the Request
 When a user accesses your web app, they will request a specific part of that app, e.g. `/example`. This is the URI you defined earlier when you registered your route. It is passed to the app via Apache's MOD_REWRITE in your .htaccess file.
 
