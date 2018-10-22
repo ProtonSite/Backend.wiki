@@ -66,6 +66,8 @@ $route = Route::fetch([
 
 ## Generating Full URLs for Linking to Routes
 
+> Added in commit 6da6f0946d5dfef19dc5c032d0594f5622763891
+
 If you use a single ProtonSite installation for multiple websites with different hostnames/domains, you will want to make sure your links work correctly when navigating between them.
 
 The `url()` method takes 2 parameters, a Key => Value array of options to use when finding the route (similar to the above `fetch()` method), and an optional HTTPS parameter. Set it to `on` to force the returned URL to use HTTPS, set to `auto` to use the same as the current URL, or anything else to force HTTP only. Default is `auto`.
