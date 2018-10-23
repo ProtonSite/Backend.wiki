@@ -31,4 +31,4 @@ Create another file called `.htaccess` inside your public folder, and put the fo
 ```
 
 ## Congratulations!
-You have just installed ProtonSite! Thank you for giving it a try. Next, you should learn how Routing works.
+You have just installed ProtonSite! Thank you for giving it a try. Next, you should learn how [Routing](./Routing) works.
