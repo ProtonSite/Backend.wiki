@@ -1,7 +1,7 @@
 This feature could very well be the most important feature of the entire application you're developing. It defines what happens when users access certain areas of the application.
 
 ## Load the Route class
-Inside your public index.php file, anywhere after the autoloader, define a use statement.
+Inside your public `index.php` file, anywhere after the autoloader, define a use statement.
 ```php
 use ProtonSite\Route;
 ```
