@@ -52,6 +52,17 @@ Route::register('GET', '', function() {
 }, ['host' => 'www.protonsite.com']);
 ```
 
+## Registering Multiple Hostnames/Domains
+> Added in commit [79ee6cfae1ee9d430692abd4db2bfed20712d8ef](../commit/79ee6cfae1ee9d430692abd4db2bfed20712d8ef)
+
+Sometimes you may have multiple domains for the one website. Set them as an array.
+
+```php
+Route::register('GET', 'page', function() {
+    // Content Here
+}, ['host' => ['domain.com', 'domain.net']]);
+```
+
 ## Fetching Routes
 Search for the routes you need. The more information you provide, the narrower the results will become. A bit like searching the internet.
 
